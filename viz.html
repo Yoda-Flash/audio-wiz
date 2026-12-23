@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="viz.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Grenze+Gotisch:wght@100..900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <title>Audio Wiz</title>
+</head>
+<body>
+    <div class="background">
+        <img src="assets/great-hall.jpg" alt="Great hall">
+        <div class="menu">
+            <label for="file" id="file-button">Choose an audio file</label>
+            <span class="file-name" id="file-name">Now playing: Hedwig's Theme</span>
+            <div class="play-pause-bar">
+                <button class="play-pause-button">
+                    <img src="assets/play.png" alt="Play" id="play-icon">
+                    <img src="assets/pause.png" alt="Pause" id="pause-icon">
+                </button>
+
+                <div class="time-text">
+                    <span id="current-time">0:00</span> / <span id="duration">  0:00</span>
+                </div>
+            </div>
+            <input type="file" id="file" accept="audio/*">
+            <audio id="audio"></audio>
+        </div>
+        <div class="spell">
+            Hello
+        </div>
+        <canvas id="canvas"></canvas>
+    </div>
+    <script src="assets/hedwigs-theme-path.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

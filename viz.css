@@ -1,0 +1,120 @@
+@view-transition{
+    navigation: auto;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #dfffff;
+    overflow: hidden;
+}
+
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.background img {
+    z-index: -1;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+}
+
+.menu {
+    font-family: "Grenze Gotisch", serif;
+
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    width: 75%;
+    padding: 20px;
+
+    background-color: rgb(255 182 137 / 0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 50px;
+    border: 1px solid rgb(255 182 137 / 0.25);
+    box-shadow: 2px 2px 2px rgb(1 22 37 / 0.3);
+}
+
+
+.menu input {
+    display: none;
+}
+
+#file-button {
+    padding: 10px;
+    cursor: pointer;
+    font-family: "Grenze Gotisch", serif;
+    font-size: 20px;
+    text-shadow: 1px 1px 1px #ffe4c9;
+
+    background-color: rgb(255 182 137 / 0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 50px;
+    border: 1px solid rgb(255 182 137 / 0.25);
+    box-shadow: 2px 2px 2px rgb(1 22 37 / 0.3);
+}
+
+#file-button:hover {
+    transform: translate(-1%, -1%) scale(0.98);
+}
+
+#file-name {
+    margin-left: 20px;
+
+    font-family: "Grenze Gotisch", serif;
+    font-size: 30px;
+    text-shadow: 1px 1px 1px #3d1e00;
+}
+
+.play-pause-bar {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 20px;
+    padding: 10px;
+
+    background-color: rgb(255 182 137 / 0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 50px;
+    border: 1px solid rgb(255 182 137 / 0.25);
+    box-shadow: 2px 2px 2px rgb(1 22 37 / 0.3);
+}
+
+.play-pause-button {
+    height: 40px;
+    width: 40px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.play-pause-button img {
+    height: 40%;
+    width: 40%;
+    appearance: none;
+    transform: translate(-50%, -50%);
+    object-fit: contain;
+}
+
+.play-pause-button:hover img {
+    height: 40%;
+    width: 40%;
+    appearance: none;
+    transform: translate(-50%, -50%) scale(0.9);
+    object-fit: contain;
+}
