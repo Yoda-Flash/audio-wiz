@@ -3,6 +3,9 @@ const audio = document.getElementById("audio"); // you play audio through this
 const canvas = document.getElementById("canvas"); // the tag we draw our visualizer to
 const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 
+canvas.width = window.innerWidth*0.9;
+canvas.height = window.innerHeight*0.9;
+
 const playIcon = document.getElementById("play-icon");
 const pauseIcon = document.getElementById("pause-icon");
 const playPauseButton = document.querySelector(".play-pause-button");
@@ -88,10 +91,30 @@ const draw = () => {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height); // clear any other rectangles
 
-    const barWidth = canvas.width / data.length; // define a bar width
+    const barWidth = canvas.width / (data.length*0.5); // define a bar width
 
-    for (let i = 0; i < data.length; i++) { // loop through all frequencies in our data
+    for (let i = 0; i < (data.length*0.5); i++) { // loop through all frequencies in our data
         const height = data[i];
+
+        const goldGradient = ctx.createLinearGradient(
+            i * barWidth,
+            canvas.height - height,
+            i * barWidth,
+            canvas.height
+        );
+
+        goldGradient.addColorStop(0, '#5e3a05');
+        goldGradient.addColorStop(0.25, '#d66a23');
+        goldGradient.addColorStop(0.5, '#d69723');
+        goldGradient.addColorStop(0.75, '#9b4f24');
+        goldGradient.addColorStop(1, '#7b3c17');
+
+        ctx.shadowColor = '#381703';
+        ctx.shadowBlur = 2;
+        ctx.shadowOffsetX = 2;
+        ctx.shadowOffsetY = 2;
+
+        ctx.fillStyle = goldGradient;
 
         ctx.fillRect(
             i * barWidth,

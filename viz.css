@@ -49,6 +49,7 @@ body {
     border-radius: 50px;
     border: 1px solid rgb(255 182 137 / 0.25);
     box-shadow: 2px 2px 2px rgb(1 22 37 / 0.3);
+    z-index: 9999;
 }
 
 
