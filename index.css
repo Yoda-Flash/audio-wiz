@@ -1,0 +1,64 @@
+body {
+    margin: 0;
+    padding: 0;
+    opacity: 1;
+    background-color: #030505;
+}
+
+body.fade-out {
+    opacity: 0;
+}
+
+.entrance-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -1;
+}
+
+#entrance-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.entrance-text {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.entrance-text h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 100px;
+    color: #7C5B2A;
+    text-shadow: 2px 2px 5px #B18B3A;
+}
+
+.entrance-text p {
+    font-family: 'IM Fell English', serif;
+    font-size: 60px;
+    color: #b69939;
+    text-shadow: 2px 2px 2px #564204;
+}
+
+.entrance-canvas {
+    position: fixed;
+    background-color: transparent;
+    width: 100vw;
+    height: 100vh;
+}
+
+#entrance-canvas {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+}
