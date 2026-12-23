@@ -6,6 +6,11 @@ const ctx = canvas.getContext("2d"); // allows us to draw to the canvas
 canvas.width = window.innerWidth*0.9;
 canvas.height = window.innerHeight*0.9;
 
+window.addEventListener("resize", function () {
+    canvas.width = window.innerWidth*0.9;
+    canvas.height = window.innerHeight*0.9;
+})
+
 const playIcon = document.getElementById("play-icon");
 const pauseIcon = document.getElementById("pause-icon");
 const playPauseButton = document.querySelector(".play-pause-button");
@@ -13,6 +18,15 @@ const playPauseButton = document.querySelector(".play-pause-button");
 const nowPlayingText = document.getElementById("file-name");
 const currentTime = document.getElementById("current-time");
 const duration = document.getElementById("duration");
+
+const spellInput = document.getElementById("spell-label");
+const spellList = new Set(SPELL_NAMES.map((name) => name.trim().toLowerCase()));
+let isSpellInputted = false;
+let lastSpellTimestamp;
+let sinceLastSpell;
+let randomColor;
+let spellY;
+const spells = [];
 
 pauseIcon.style.visibility = "hidden";
 playIcon.style.visibility = "visible";
@@ -37,6 +51,17 @@ playPauseButton.addEventListener("click", () => {
     }
 })
 
+spellInput.addEventListener("keydown", async (e) => {
+    if (e.key === "Enter") {
+        const value = spellInput.value.trim().toLowerCase();
+        isSpellInputted = spellList.has(value);
+        if (isSpellInputted) {
+            lastSpellTimestamp = Date.now();
+            randomColor = Math.floor(Math.random() * 360);
+            spellY = Math.floor(Math.random() * canvas.height);
+        }
+    }
+})
 
 file.onchange = () => { // makes the function run whenever you upload a file
     if (!file.files.length) return; // only run if a file was selected
@@ -122,6 +147,18 @@ const draw = () => {
             barWidth - 1,
             height
         ); // create one bar!
+    }
+
+    sinceLastSpell = (Date.now() - lastSpellTimestamp);
+
+    if (isSpellInputted && sinceLastSpell <= 1500) {
+        ctx.fillStyle = `hsl(${randomColor}, 90%, 55%)`;
+        ctx.fillRect(
+            sinceLastSpell*5,
+            spellY,
+            sinceLastSpell*10,
+            barWidth*0.05
+        );
     }
 
     requestAnimationFrame(draw);

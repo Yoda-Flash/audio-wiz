@@ -32,26 +32,57 @@ body {
     object-position: bottom;
 }
 
-.menu {
+.bar {
     font-family: "Grenze Gotisch", serif;
 
     margin-top: 20px;
     display: flex;
-    justify-content: center;
+    justify-items: center;
     align-items: center;
+    flex-direction: column;
     position: absolute;
     top: 0;
     width: 75%;
+    padding: 0;
+}
+
+.spell {
+    z-index: 9999;
+}
+
+.spell label {
+    font-family: "Grenze Gotisch", serif;
+    text-shadow: 0.2px 0.2px 0.2px #3d1e00;
+}
+
+.spell input {
+    background-color: rgb(255 182 137 / 0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 50px;
+    border: 1px solid rgb(255 182 137 / 0.25);
+    box-shadow: 2px 2px 2px rgb(1 22 37 / 0.3);
+
+    font-family: "Grenze Gotisch", serif;
+    text-shadow: 1px 1px 1px #ffe4c9;
+
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    width: 100%;
     padding: 20px;
+
+    z-index: 9999;
 
     background-color: rgb(255 182 137 / 0.1);
     backdrop-filter: blur(5px);
     border-radius: 50px;
     border: 1px solid rgb(255 182 137 / 0.25);
     box-shadow: 2px 2px 2px rgb(1 22 37 / 0.3);
-    z-index: 9999;
 }
-
 
 .menu input {
     display: none;

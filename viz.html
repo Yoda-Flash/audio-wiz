@@ -14,27 +14,31 @@
 <body>
     <div class="background">
         <img src="assets/great-hall.jpg" alt="Great hall">
-        <div class="menu">
-            <label for="file" id="file-button">Choose an audio file</label>
-            <span class="file-name" id="file-name">Now playing: Hedwig's Theme</span>
-            <div class="play-pause-bar">
-                <button class="play-pause-button">
-                    <img src="assets/play.png" alt="Play" id="play-icon">
-                    <img src="assets/pause.png" alt="Pause" id="pause-icon">
-                </button>
+        <div class="bar">
+            <div class="menu">
+                <label for="file" id="file-button">Choose an audio file</label>
+                <span class="file-name" id="file-name">Now playing: Hedwig's Theme</span>
+                <div class="play-pause-bar">
+                    <button class="play-pause-button">
+                        <img src="assets/play.png" alt="Play" id="play-icon">
+                        <img src="assets/pause.png" alt="Pause" id="pause-icon">
+                    </button>
 
-                <div class="time-text">
-                    <span id="current-time">0:00</span> / <span id="duration">  0:00</span>
+                    <div class="time-text">
+                        <span id="current-time">0:00</span> / <span id="duration">  0:00</span>
+                    </div>
                 </div>
+                <input type="file" id="file" accept="audio/*">
+                <audio id="audio"></audio>
             </div>
-            <input type="file" id="file" accept="audio/*">
-            <audio id="audio"></audio>
-        </div>
-        <div class="spell">
-            Hello
+            <div class="spell">
+                <label for="spell-label">Enter a spell: </label>
+                <input id="spell-label" type="text">
+            </div>
         </div>
         <canvas id="canvas"></canvas>
     </div>
+    <script src="assets/spells.js"></script>
     <script src="assets/hedwigs-theme-path.js"></script>
     <script src="script.js"></script>
 </body>
